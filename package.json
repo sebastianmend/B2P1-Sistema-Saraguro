@@ -1,0 +1,20 @@
+{
+  "name": "pruebaparcialbim2arquitecturasoftware",
+  "version": "1.0.0",
+  "description": "Lo que se debe cumplir estrictamente y obligatoraimente es lo siguiente: Tema: Sistema de Gestión y Venta de Artesanías del Pueblo Saraguro (SGV-APS).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "morgan": "^1.10.1",
+    "sqlite3": "^5.1.7"
+  }
+}

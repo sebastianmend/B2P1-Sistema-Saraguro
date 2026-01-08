@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGV-APS: Sistema de Gestión Saraguro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>SGV-APS: Artesanías Saraguro</h1>
+        <nav>
+            <button onclick="showSection('products')">Productos</button>
+            <button onclick="showSection('orders')">Pedidos</button>
+            <button onclick="showSection('events')">Eventos</button>
+            <button onclick="showSection('highlighted-view')">Destacados</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Productos Section -->
+        <section id="products" class="active">
+            <h2>Gestionar Productos</h2>
+            <div class="form-container">
+                <h3>Nuevo Producto</h3>
+                <form id="product-form">
+                    <select id="prod-type" required>
+                        <option value="">Seleccione Tipo</option>
+                        <option value="Collar">Collar</option>
+                        <option value="Arete">Arete</option>
+                        <option value="Manilla">Manilla</option>
+                        <option value="Cartera">Cartera</option>
+                    </select>
+                    <input type="text" id="prod-design" placeholder="Diseño" required>
+                    <input type="text" id="prod-materials" placeholder="Materiales">
+                    <input type="number" id="prod-price" placeholder="Precio ($)" step="0.01" required>
+                    <input type="number" id="prod-stock" placeholder="Stock" required>
+                    <input type="text" id="prod-artisan" placeholder="Artesana Responsable" required>
+                    <label>
+                        <input type="checkbox" id="prod-highlight"> Destacado
+                    </label>
+                    <button type="submit">Guardar Producto</button>
+                </form>
+            </div>
+            <div id="product-list" class="list-container"></div>
+        </section>
+
+        <!-- Pedidos Section -->
+        <section id="orders" style="display:none;">
+            <h2>Gestión de Pedidos</h2>
+            <div class="form-container">
+                <h3>Nuevo Pedido</h3>
+                <form id="order-form">
+                    <input type="text" id="ord-customer" placeholder="Nombre Cliente" required>
+                    <select id="ord-type">
+                        <option value="local">Cliente Local</option>
+                        <option value="turista">Turista</option>
+                    </select>
+                    <select id="ord-payment" required>
+                        <option value="">Forma de Pago</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="tarjeta">Tarjeta</option>
+                        <option value="transferencia">Transferencia</option>
+                    </select>
+                    
+                    <div id="order-items-input">
+                        <h4>Items</h4>
+                        <div class="item-row">
+                            <select class="item-product-select" required></select>
+                            <input type="number" class="item-quantity" placeholder="Cant" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addOrderItemRow()">+ Agregar Item</button>
+                    <br><br>
+                    <button type="submit">Registrar Pedido</button>
+                </form>
+            </div>
+            <div id="order-list" class="list-container"></div>
+        </section>
+
+        <!-- Eventos Section -->
+        <section id="events" style="display:none;">
+            <h2>Promoción y Eventos</h2>
+            <div class="form-container">
+                <h3>Nuevo Evento</h3>
+                <form id="event-form">
+                    <input type="text" id="evt-name" placeholder="Nombre del Evento" required>
+                    <input type="date" id="evt-date" required>
+                    <input type="text" id="evt-location" placeholder="Lugar">
+                    <textarea id="evt-desc" placeholder="Descripción"></textarea>
+                    <button type="submit">Registrar Evento</button>
+                </form>
+            </div>
+            <div id="event-list" class="list-container"></div>
+        </section>
+        
+        <!-- Destacados View -->
+        <section id="highlighted-view" style="display:none;">
+            <h2>Productos Destacados</h2>
+            <div id="highlighted-list" class="list-container"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
